@@ -2,7 +2,7 @@
 
 Log search and triage for small teams.
 
-Entrant / team name: Northloop Studio (@northloopstudio)
+Entrant / team name: Northloop Studio (@northloop-studio)
 
 We built LogSift so a small team can send its log lines to one place, search them fast, and see what failed first. A lead engineer at a team of 2 to 50 people is the person we had in mind. That person finds failures late today and checks four or five screens to work out what happened.
 
