@@ -21,7 +21,7 @@ We built LogSift so a small team can send its log lines to one place, search the
 
 ## How we built it
 
-We built LogSift with React and TypeScript on the front end and AWS Amplify Gen 2 on the back end: Amplify Hosting, Amplify Auth for email and password sign in, Amplify Data (AppSync with DynamoDB on demand) for storage, and two Lambda functions, one for ingest and one for the scheduled alert check. We used the Amplify skill in the AWS Agent Toolkit during the backend build. Proof screenshots and a step log go in docs/proof/ as the build runs.
+We built LogSift with React and TypeScript on the front end and AWS Amplify Gen 2 on the back end: Amplify Hosting, Amplify Auth for email and password sign in, Amplify Data (AppSync with DynamoDB on demand) for storage, and two Lambda functions, one for ingest and one for the scheduled alert check. A step log of the build, including the AWS Agent Toolkit skill setup steps and their current status, is kept in docs/proof/.
 
 Architecture in short:
 
