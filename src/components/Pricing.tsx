@@ -11,6 +11,7 @@ export function Pricing({ eventCount }: { eventCount: number }) {
   const [email, setEmail] = useState('');
   const [saved, setSaved] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [joined, setJoined] = useState<string[]>([]);
   // Rough size estimate only, labelled as an estimate in the view.
   const estimatedMb = Math.round((eventCount * 0.0004 + Number.EPSILON) * 100) / 100;
 
@@ -21,6 +22,7 @@ export function Pricing({ eventCount }: { eventCount: number }) {
       return;
     }
     setError(null);
+    setJoined((prev) => (prev.includes(email) ? prev : [...prev, email]));
     setSaved('Thanks. We added ' + email + ' to the waitlist.');
   }
 
@@ -52,6 +54,7 @@ export function Pricing({ eventCount }: { eventCount: number }) {
       <button onClick={joinWaitlist}>Join waitlist</button>
       {error && <p className="error-text">{error}</p>}
       {saved && <p>{saved}</p>}
+      {joined.length > 0 && <p>On the waitlist in this demo: {joined.join(', ')}</p>}
     </section>
   );
 }

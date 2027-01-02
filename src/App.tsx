@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { DEMO_PROJECT_ID, generateDemoLogs } from './data/demoLogs';
 import { buildOverview, filterEvents } from './lib/search';
 import { evaluateRule } from './lib/alerts';
-import type { AlertRule, Level, LogEvent, SavedSearch } from './lib/types';
+import type { AlertFiring, AlertRule, Level, LogEvent, SavedSearch } from './lib/types';
 import { Dashboard } from './components/Dashboard';
 import { Pricing } from './components/Pricing';
 
@@ -24,6 +24,8 @@ export default function App() {
   const [threshold, setThreshold] = useState(10);
   const [windowMinutes, setWindowMinutes] = useState(60 * 24);
   const [ruleNote, setRuleNote] = useState<string | null>(null);
+  const [firings, setFirings] = useState<AlertFiring[]>([]);
+  const firingSeq = useRef(0);
 
   const filters = { rangeHours, level, service, text, now: NOW };
   const results = useMemo(() => filterEvents(ALL_EVENTS, filters), [rangeHours, level, service, text]);
@@ -51,7 +53,10 @@ export default function App() {
       windowMinutes,
       active: true,
     };
-    const firing = evaluateRule(rule, savedSearch, ALL_EVENTS, NOW, () => 'firing-1');
+    const firing = evaluateRule(rule, savedSearch, ALL_EVENTS, NOW, () => 'firing-' + (firingSeq.current += 1));
+    if (firing) {
+      setFirings((prev) => [firing, ...prev]);
+    }
     setRuleNote(
       firing
         ? 'Rule fired. ' + firing.count + ' matching events in the last ' + firing.windowMinutes +
@@ -202,6 +207,20 @@ export default function App() {
           </label>{' '}
           <button onClick={checkAlertRule}>Check rule now</button>
           {ruleNote && <p>{ruleNote}</p>}
+
+          <h3>Alert history</h3>
+          {firings.length === 0 ? (
+            <p>No firings yet. When a check passes the threshold, the firing is kept here.</p>
+          ) : (
+            <ul>
+              {firings.map((f) => (
+                <li key={f.id}>
+                  {f.firedAt.replace('T', ' ').slice(0, 16)}: {f.count} matching events in the last{' '}
+                  {f.windowMinutes} minutes.
+                </li>
+              ))}
+            </ul>
+          )}
 
           <h2>Send logs to a real project</h2>
           <p>Sign in, create a project, and we show a project key once. Send a batch like this:</p>
