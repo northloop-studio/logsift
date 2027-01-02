@@ -30,7 +30,9 @@ const schema = a.schema({
       fieldsJson: a.string(),
     })
     .secondaryIndexes((index) => [index('projectId').sortKeys(['timestamp'])])
-    .authorization((allow) => [allow.owner(), allow.publicApiKey()]),
+    // Owner only. Log lines are private project data, so there is no
+    // public API key access on this model.
+    .authorization((allow) => [allow.owner()]),
 
   SavedSearch: a
     .model({
